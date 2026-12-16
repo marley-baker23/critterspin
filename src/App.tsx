@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Difficulty } from './game/engine.ts'
+import { Account } from './components/Account.tsx'
+import { useAuth } from './store/authStore.ts'
 import { MatchScreen } from './components/Match.tsx'
 import { Shop } from './components/Shop.tsx'
 import { Team } from './components/Team.tsx'
@@ -50,6 +52,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const { coins, gems, materials } = useProfile()
   const inMatch = screen === 'match'
+  useEffect(() => { useAuth.getState().init() }, [])
   return (
     <div className="app">
       <header className="top">
@@ -59,7 +62,7 @@ export default function App() {
           <button onClick={() => setScreen('team')}>Team</button>
           <button onClick={() => setScreen('shop')}>Shop</button>
         </nav>}
-        <div className="wallet"><span>🪙 {coins}</span><span>💎 {gems}</span><span>🧱 {materials}</span></div>
+        <div className="wallet"><Account /><span>🪙 {coins}</span><span>💎 {gems}</span><span>🧱 {materials}</span></div>
       </header>
       <main>
         {screen === 'home' && <Home go={setScreen} />}

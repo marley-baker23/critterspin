@@ -125,3 +125,7 @@ nav button:hover{background:var(--panel2);color:var(--text)}
 .bresult{font-size:1.15rem;font-weight:700;margin:12px 0 0;min-height:1.5em}.bnote{color:var(--gold);margin:6px 0 0}
 .endcard{background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:30px 40px;text-align:center}
 .endcard h1{margin:0 0 6px}.rewards{font-size:1.3rem;margin:14px 0 18px}
+.account{display:flex;align-items:center;gap:8px}.account small{color:var(--muted)}
+.formcol{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.formcol input{background:#0b1020;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-width:260px}
+.wallet{align-items:center}
