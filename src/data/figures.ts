@@ -86,8 +86,10 @@ export const RARITY_COLOR: Record<Rarity, string> = {
 
 export const STARTER_TEAM = ['embercub', 'dewturt', 'mossaur', 'pipwing', 'nibbit', 'pebblin']
 
+export const ALL_TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ground', 'flying', 'psychic', 'ghost', 'fighting', 'ice', 'rock', 'poison', 'dragon'] as const satisfies readonly PType[]
+
 // ---- type advantages (small chart) ----
-const BEATS: Record<PType, PType[]> = {
+export const BEATS: Record<PType, PType[]> = {
   normal: [], fire: ['grass', 'ice'], water: ['fire', 'ground', 'rock'],
   grass: ['water', 'ground', 'rock'], electric: ['water', 'flying'],
   ground: ['electric', 'fire', 'rock', 'poison'], flying: ['grass', 'fighting'],

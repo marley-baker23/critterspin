@@ -5,6 +5,7 @@ import { opp } from '../game/board.ts'
 import { useMatch } from '../store/matchStore.ts'
 import { Board } from './Board.tsx'
 import { Sprite } from './FigureCard.tsx'
+import { TypeLegend } from './TypeLegend.tsx'
 import { Wheel } from './Wheel.tsx'
 
 function Roster({ side }: { side: 'player' | 'ai' }) {
@@ -151,6 +152,7 @@ export function MatchScreen({ onExit }: { onExit: () => void }) {
   const enemyInfo = hv && sel && hv.side !== sel.side ? winOdds(figOf(sel), figOf(hv), { boost: m.armed === 'boost', double: m.armed === 'double' }) : null
   return (
     <div className="match">
+      <TypeLegend />
       <div className="match-board">
         <Roster side="ai" />
         <Board />
